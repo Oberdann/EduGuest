@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { useClasses } from "./use-classes";
+import { SchoolClass } from "../../types/school-class";
+
+interface ClassFormParams {
+  schoolId: string;
+  initial?: SchoolClass;
+}
+
+export function useClassForm({ schoolId, initial }: ClassFormParams) {
+  const [name, setName] = useState(initial?.name ?? "");
+  const [shift, setShift] = useState<SchoolClass["shift"]>(
+    initial?.shift ?? "Manhã",
+  );
+  const [year, setYear] = useState(
+    String(initial?.year ?? new Date().getFullYear()),
+  );
+
+  const router = useRouter();
+  const { addSchoolClass, updateSchoolClass } = useClasses(schoolId);
+
+  const isValid = name.trim().length > 0 && year.trim().length === 4;
+
+  const handleSubmit = async () => {
+    if (!isValid) return;
+
+    if (initial) {
+      await updateSchoolClass(initial.id, { name, shift, year: Number(year) });
+
+      router.back();
+
+      return;
+    }
+
+    await addSchoolClass({ name, shift, year: Number(year) });
+
+    router.back();
+  };
+
+  return {
+    name,
+    setName,
+    shift,
+    setShift,
+    year,
+    setYear,
+    isValid,
+    handleSubmit,
+  };
+}
