@@ -5,14 +5,8 @@ export const schoolDetailStyles = StyleSheet.create({
   header: {
     backgroundColor: colors.bgCard,
     borderRadius: radius.lg,
-    padding: spacing.md,
     marginBottom: spacing.lg,
-  },
-  schoolName: {
-    color: colors.textPrimary,
-    fontSize: typography.headingSize,
-    fontWeight: '700',
-    marginBottom: 4,
+    padding: spacing.md,
   },
   schoolAddress: {
     color: colors.textSecondary,
@@ -24,12 +18,18 @@ export const schoolDetailStyles = StyleSheet.create({
     fontSize: typography.labelSize,
     marginTop: 2,
   },
+  schoolName: {
+    color: colors.textPrimary,
+    fontSize: typography.headingSize,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
   sectionTitle: {
     color: colors.textSecondary,
     fontSize: typography.labelSize,
     fontWeight: '600',
-    textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 12,
+    textTransform: 'uppercase',
   },
 });

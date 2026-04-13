@@ -1,8 +1,5 @@
-import { create } from "zustand";
-import {
-  CreateSchoolInput,
-  School,
-} from "../types/school";
+import { create, StateCreator } from 'zustand';
+import { CreateSchoolInput, School } from '../types/school';
 
 interface SchoolState {
   schools: School[];
@@ -15,11 +12,13 @@ interface SchoolState {
   deleteSchool: (id: string) => Promise<void>;
 }
 
+type SetState = Parameters<StateCreator<SchoolState>>[0];
+
 const jsonHeaders = {
-  "Content-Type": "application/json",
+  'Content-Type': 'application/json',
 };
 
-const handleError = (set: any, message: string) => {
+const handleError = (set: SetState, message: string) => {
   set({ error: message });
 };
 
@@ -32,7 +31,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
     set({ isLoading: true, error: null });
 
     try {
-      const res = await fetch("/schools");
+      const res = await fetch('/schools');
 
       if (!res.ok) throw new Error();
 
@@ -40,7 +39,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
 
       set({ schools: data });
     } catch {
-      handleError(set, "Erro ao carregar escolas");
+      handleError(set, 'Erro ao carregar escolas');
     } finally {
       set({ isLoading: false });
     }
@@ -50,8 +49,8 @@ export const useSchoolStore = create<SchoolState>((set) => ({
     set({ isLoading: true, error: null });
 
     try {
-      const res = await fetch("/schools", {
-        method: "POST",
+      const res = await fetch('/schools', {
+        method: 'POST',
         headers: jsonHeaders,
         body: JSON.stringify(input),
       });
@@ -64,7 +63,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
         schools: [...state.schools, newSchool],
       }));
     } catch {
-      handleError(set, "Erro ao criar escola");
+      handleError(set, 'Erro ao criar escola');
     } finally {
       set({ isLoading: false });
     }
@@ -75,7 +74,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
 
     try {
       const res = await fetch(`/schools/${id}`, {
-        method: "PUT",
+        method: 'PUT',
         headers: jsonHeaders,
         body: JSON.stringify(input),
       });
@@ -85,12 +84,10 @@ export const useSchoolStore = create<SchoolState>((set) => ({
       const updated: School = await res.json();
 
       set((state) => ({
-        schools: state.schools.map((s) =>
-          s.id === id ? updated : s
-        ),
+        schools: state.schools.map((s) => (s.id === id ? updated : s)),
       }));
     } catch {
-      handleError(set, "Erro ao atualizar escola");
+      handleError(set, 'Erro ao atualizar escola');
     } finally {
       set({ isLoading: false });
     }
@@ -101,7 +98,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
 
     try {
       const res = await fetch(`/schools/${id}`, {
-        method: "DELETE",
+        method: 'DELETE',
       });
 
       if (!res.ok) throw new Error();
@@ -110,7 +107,7 @@ export const useSchoolStore = create<SchoolState>((set) => ({
         schools: state.schools.filter((s) => s.id !== id),
       }));
     } catch {
-      handleError(set, "Erro ao deletar escola");
+      handleError(set, 'Erro ao deletar escola');
     } finally {
       set({ isLoading: false });
     }

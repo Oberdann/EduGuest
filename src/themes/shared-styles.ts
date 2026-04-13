@@ -1,63 +1,64 @@
-import { StyleSheet } from "react-native";
-import { colors, radius, spacing, typography } from "./theme";
+import { StyleSheet } from 'react-native';
+import { colors, radius, spacing, typography } from './theme';
 
 export const sharedStyles = StyleSheet.create({
   // Layout
   centered: {
-    flex: 1,
+    alignItems: 'center',
     backgroundColor: colors.bgPrimary,
-    alignItems: "center",
-    justifyContent: "center",
+    flex: 1,
+    justifyContent: 'center',
   },
   container: {
-    flex: 1,
     backgroundColor: colors.bgPrimary,
+    flex: 1,
     padding: spacing.md,
   },
   scrollContainer: {
-    flex: 1,
     backgroundColor: colors.bgPrimary,
+    flex: 1,
   },
   scrollContent: {
     padding: spacing.lg,
   },
 
   // Form
+  // eslint-disable-next-line react-native/sort-styles
   label: {
     color: colors.textSecondary,
     fontSize: typography.labelSize,
-    fontWeight: "600",
+    fontWeight: '600',
+    letterSpacing: 0.5,
     marginBottom: spacing.xs,
     marginTop: spacing.md,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
+    textTransform: 'uppercase',
   },
   input: {
     backgroundColor: colors.bgCard,
-    color: colors.textPrimary,
     borderRadius: radius.md,
+    color: colors.textPrimary,
+    fontSize: typography.bodySize,
     paddingHorizontal: spacing.md,
     paddingVertical: 12,
-    fontSize: typography.bodySize,
   },
 
   // Buttons
   btnSubmit: {
+    alignItems: 'center',
     backgroundColor: colors.brandPrimary,
     borderRadius: radius.lg,
-    padding: spacing.md,
-    alignItems: "center",
     marginTop: spacing.xl,
+    padding: spacing.md,
   },
   btnSubmitText: {
     color: colors.textWhite,
-    fontWeight: "700",
     fontSize: typography.buttonSize,
+    fontWeight: '700',
   },
   btnCancel: {
-    padding: spacing.md,
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: spacing.sm,
+    padding: spacing.md,
   },
   btnCancelText: {
     color: colors.textMuted,
@@ -70,15 +71,15 @@ export const sharedStyles = StyleSheet.create({
   },
   empty: {
     color: colors.textMuted,
-    textAlign: "center",
-    marginTop: 40,
     fontSize: typography.bodySize,
+    marginTop: 40,
+    textAlign: 'center',
   },
   card: {
     backgroundColor: colors.bgCard,
     borderRadius: radius.lg,
     marginBottom: 12,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   cardBody: {
     padding: spacing.md,
@@ -86,7 +87,7 @@ export const sharedStyles = StyleSheet.create({
   cardTitle: {
     color: colors.textPrimary,
     fontSize: typography.titleSize,
-    fontWeight: "600",
+    fontWeight: '600',
     marginBottom: 4,
   },
   cardSub: {
@@ -94,42 +95,42 @@ export const sharedStyles = StyleSheet.create({
     fontSize: typography.labelSize,
   },
   cardActions: {
-    flexDirection: "row",
-    borderTopWidth: 1,
     borderTopColor: colors.bgBorder,
+    borderTopWidth: 1,
+    flexDirection: 'row',
   },
   btnEdit: {
+    alignItems: 'center',
+    backgroundColor: colors.brandDark,
     flex: 1,
     padding: 10,
-    alignItems: "center",
-    backgroundColor: colors.brandDark,
   },
   btnDelete: {
+    alignItems: 'center',
+    backgroundColor: colors.brandDanger,
     flex: 1,
     padding: 10,
-    alignItems: "center",
-    backgroundColor: colors.brandDanger,
   },
   btnActionText: {
     color: colors.textPrimary,
-    fontWeight: "600",
     fontSize: typography.labelSize,
+    fontWeight: '600',
   },
 
   // FAB
   fab: {
-    position: "absolute",
-    bottom: 24,
-    left: spacing.md,
-    right: spacing.md,
+    alignItems: 'center',
     backgroundColor: colors.brandPrimary,
     borderRadius: radius.lg,
+    bottom: 24,
+    left: spacing.md,
     padding: spacing.md,
-    alignItems: "center",
+    position: 'absolute',
+    right: spacing.md,
   },
   fabText: {
     color: colors.textWhite,
-    fontWeight: "700",
     fontSize: typography.buttonSize,
+    fontWeight: '700',
   },
 });

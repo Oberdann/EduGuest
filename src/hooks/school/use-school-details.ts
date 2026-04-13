@@ -1,21 +1,17 @@
-import { useEffect, useState } from "react";
-import { useSchoolStore } from "../../store/use-school-store";
-import { School } from "../../types/school";
+import { useEffect, useMemo } from 'react';
+import { useSchoolStore } from '../../store/use-school-store';
 
 export function useSchoolDetail(id: string) {
-  const [school, setSchool] = useState<School | null>(null);
   const { schools, fetchSchools } = useSchoolStore();
 
   useEffect(() => {
-    if (schools.length === 0) fetchSchools();
-  }, []);
+    if (schools.length === 0) {
+      fetchSchools();
+    }
+  }, [schools.length, fetchSchools]);
 
-  useEffect(() => {
-    const found = schools.find((s) => s.id === id);
-
-    if (!found) return;
-    
-    setSchool(found);
+  const school = useMemo(() => {
+    return schools.find((s) => s.id === id) || null;
   }, [schools, id]);
 
   return { school };

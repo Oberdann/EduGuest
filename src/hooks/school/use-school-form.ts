@@ -1,19 +1,17 @@
-import { useState } from "react";
-import { useRouter } from "expo-router";
-import { useSchools } from "./use-school";
-import { School } from "../../types/school";
+import { useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useSchools } from './use-school';
+import { School } from '../../types/school';
 
 interface SchoolFormParams {
   initial?: School;
 }
 
 export function useSchoolForm({ initial }: SchoolFormParams = {}) {
-  const [name, setName] = useState(initial?.name ?? "");
-  const [address, setAddress] = useState(initial?.address ?? "");
-  const [phone, setPhone] = useState(initial?.phone ?? "");
-  const [principalName, setPrincipalName] = useState(
-    initial?.principalName ?? "",
-  );
+  const [name, setName] = useState(initial?.name ?? '');
+  const [address, setAddress] = useState(initial?.address ?? '');
+  const [phone, setPhone] = useState(initial?.phone ?? '');
+  const [principalName, setPrincipalName] = useState(initial?.principalName ?? '');
 
   const router = useRouter();
   const { addSchool, updateSchool } = useSchools();
@@ -27,7 +25,7 @@ export function useSchoolForm({ initial }: SchoolFormParams = {}) {
       await updateSchool(initial.id, { name, address, phone, principalName });
 
       router.back();
-      
+
       return;
     }
 

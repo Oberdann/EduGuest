@@ -9,11 +9,7 @@ export function FormField({ label, ...inputProps }: FormFieldProps) {
   return (
     <View style={styles.wrapper}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput
-        style={styles.input}
-        placeholderTextColor="#64748B"
-        {...inputProps}
-      />
+      <TextInput style={styles.input} placeholderTextColor="#64748B" {...inputProps} />
     </View>
   );
 }

@@ -24,10 +24,14 @@ export default function EditSchool() {
 function EditForm({ school }: { school: School }) {
   const router = useRouter();
   const {
-    name, setName,
-    address, setAddress,
-    phone, setPhone,
-    principalName, setPrincipalName,
+    name,
+    setName,
+    address,
+    setAddress,
+    phone,
+    setPhone,
+    principalName,
+    setPrincipalName,
     isValid,
     handleSubmit,
   } = useSchoolForm({ initial: school });
@@ -45,27 +49,10 @@ function EditForm({ school }: { school: School }) {
       style={sharedStyles.scrollContainer}
       contentContainerStyle={sharedStyles.scrollContent}
     >
-      <FormField
-        label="Nome da Escola *"
-        value={name}
-        onChangeText={setName}
-      />
-      <FormField
-        label="Endereço *"
-        value={address}
-        onChangeText={setAddress}
-      />
-      <FormField
-        label="Telefone"
-        value={phone}
-        onChangeText={setPhone}
-        keyboardType="phone-pad"
-      />
-      <FormField
-        label="Diretor(a)"
-        value={principalName}
-        onChangeText={setPrincipalName}
-      />
+      <FormField label="Nome da Escola *" value={name} onChangeText={setName} />
+      <FormField label="Endereço *" value={address} onChangeText={setAddress} />
+      <FormField label="Telefone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" />
+      <FormField label="Diretor(a)" value={principalName} onChangeText={setPrincipalName} />
 
       <TouchableOpacity style={sharedStyles.btnSubmit} onPress={onSubmit}>
         <Text style={sharedStyles.btnSubmitText}>Salvar Alterações</Text>

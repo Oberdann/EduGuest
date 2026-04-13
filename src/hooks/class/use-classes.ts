@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { useClassStore } from "../../store/use-class-store";
-import { CreateClassInput } from "../../types/school-class";
-import { UpdateClassInput } from "../../types/school";
+import { useEffect, useState } from 'react';
+import { useClassStore } from '../../store/use-class-store';
+import { CreateClassInput } from '../../types/school-class';
+import { UpdateClassInput } from '../../types/school';
 
 export function useClasses(schoolId: string) {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
 
   const {
     classes,
@@ -16,22 +16,18 @@ export function useClasses(schoolId: string) {
     error,
   } = useClassStore();
 
-
   useEffect(() => {
     if (!schoolId) return;
-  
+
     fetchClasses(schoolId);
-  }, [schoolId]);
+  }, [fetchClasses, schoolId]);
 
-  const filtered = classes.filter((c) =>
-    c.name.toLowerCase().includes(search.toLowerCase()),
-  );
+  const filtered = classes.filter((c) => c.name.toLowerCase().includes(search.toLowerCase()));
 
-  const handleAdd = (input: Omit<CreateClassInput, "schoolId">) =>
+  const handleAdd = (input: Omit<CreateClassInput, 'schoolId'>) =>
     addSchoolClass({ ...input, schoolId });
 
-  const handleUpdate = (id: string, input: UpdateClassInput) =>
-    updateSchoolClass(id, input);
+  const handleUpdate = (id: string, input: UpdateClassInput) => updateSchoolClass(id, input);
 
   return {
     classes: filtered,

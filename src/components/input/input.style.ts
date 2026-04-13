@@ -1,23 +1,23 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-    wrapper: {
-        marginTop: 16,
-    },
-    label: {
-        color: "#94A3B8",
-        fontSize: 13,
-        fontWeight: "600",
-        marginBottom: 6,
-        textTransform: "uppercase",
-        letterSpacing: 0.5,
-    },
-    input: {
-        backgroundColor: "#1E293B",
-        color: "#F8FAFC",
-        borderRadius: 10,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        fontSize: 15,
-    },
+  input: {
+    backgroundColor: '#1E293B',
+    borderRadius: 10,
+    color: '#F8FAFC',
+    fontSize: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  label: {
+    color: '#94A3B8',
+    fontSize: 13,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+    marginBottom: 6,
+    textTransform: 'uppercase',
+  },
+  wrapper: {
+    marginTop: 16,
+  },
 });

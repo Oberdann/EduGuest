@@ -1,24 +1,24 @@
-import { StyleSheet } from "react-native";
-import { colors, radius, spacing, typography } from "../../themes/theme";
+import { StyleSheet } from 'react-native';
+import { colors, radius, spacing, typography } from '../../themes/theme';
 
 export const formFieldStyles = StyleSheet.create({
-  wrapper: {
-    marginTop: spacing.md,
+  input: {
+    backgroundColor: colors.bgCard,
+    borderRadius: radius.md,
+    color: colors.textPrimary,
+    fontSize: typography.bodySize,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
   },
   label: {
     color: colors.textSecondary,
     fontSize: typography.labelSize,
-    fontWeight: "600",
-    marginBottom: spacing.xs,
-    textTransform: "uppercase",
+    fontWeight: '600',
     letterSpacing: 0.5,
+    marginBottom: spacing.xs,
+    textTransform: 'uppercase',
   },
-  input: {
-    backgroundColor: colors.bgCard,
-    color: colors.textPrimary,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12,
-    fontSize: typography.bodySize,
+  wrapper: {
+    marginTop: spacing.md,
   },
 });

@@ -1,4 +1,4 @@
-import { SchoolClass } from "./school-class";
+import { SchoolClass } from './school-class';
 
 export interface School {
   id: string;
@@ -21,4 +21,4 @@ export type UpdateClassInput = {
   name?: string;
   shift?: SchoolClass['shift'];
   year?: number;
-}
+};

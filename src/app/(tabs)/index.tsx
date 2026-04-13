@@ -1,11 +1,4 @@
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  TextInput,
-  Alert,
-} from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, TextInput, Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { School } from '../../types/school';
 import { useSchools } from '../../hooks/school/use-school';
@@ -17,18 +10,14 @@ export default function SchoolsScreen() {
   const { schools, deleteSchool, isLoading, search, setSearch } = useSchools();
 
   const handleDelete = (school: School) => {
-    Alert.alert(
-      'Excluir Escola',
-      `Deseja excluir "${school.name}"?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Excluir',
-          style: 'destructive',
-          onPress: () => deleteSchool(school.id),
-        },
-      ]
-    );
+    Alert.alert('Excluir Escola', `Deseja excluir "${school.name}"?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Excluir',
+        style: 'destructive',
+        onPress: () => deleteSchool(school.id),
+      },
+    ]);
   };
 
   return (
@@ -67,10 +56,7 @@ export default function SchoolsScreen() {
               >
                 <Text style={sharedStyles.btnActionText}>Editar</Text>
               </TouchableOpacity>
-              <TouchableOpacity
-                style={sharedStyles.btnDelete}
-                onPress={() => handleDelete(item)}
-              >
+              <TouchableOpacity style={sharedStyles.btnDelete} onPress={() => handleDelete(item)}>
                 <Text style={sharedStyles.btnActionText}>Excluir</Text>
               </TouchableOpacity>
             </View>
@@ -78,10 +64,7 @@ export default function SchoolsScreen() {
         )}
       />
 
-      <TouchableOpacity
-        style={sharedStyles.fab}
-        onPress={() => router.push('/schools/new')}
-      >
+      <TouchableOpacity style={sharedStyles.fab} onPress={() => router.push('/schools/new')}>
         <Text style={sharedStyles.fabText}>+ Nova Escola</Text>
       </TouchableOpacity>
     </View>

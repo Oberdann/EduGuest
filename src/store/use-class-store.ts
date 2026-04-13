@@ -1,6 +1,6 @@
-import { create } from "zustand";
-import { CreateClassInput, SchoolClass } from "../types/school-class";
-import { UpdateClassInput } from "../types/school";
+import { create, StateCreator } from 'zustand';
+import { CreateClassInput, SchoolClass } from '../types/school-class';
+import { UpdateClassInput } from '../types/school';
 
 interface ClassState {
   classes: SchoolClass[];
@@ -13,11 +13,13 @@ interface ClassState {
   deleteSchoolClass: (id: string) => Promise<void>;
 }
 
+type SetState = Parameters<StateCreator<ClassState>>[0];
+
 const jsonHeaders = {
-  "Content-Type": "application/json",
+  'Content-Type': 'application/json',
 };
 
-const handleError = (set: any, message: string) => {
+const handleError = (set: SetState, message: string) => {
   set({ error: message });
 };
 
@@ -38,7 +40,7 @@ export const useClassStore = create<ClassState>((set) => ({
 
       set({ classes: data });
     } catch {
-      handleError(set, "Erro ao carregar turmas");
+      handleError(set, 'Erro ao carregar turmas');
     } finally {
       set({ isLoading: false });
     }
@@ -48,8 +50,8 @@ export const useClassStore = create<ClassState>((set) => ({
     set({ isLoading: true, error: null });
 
     try {
-      const res = await fetch("/classes", {
-        method: "POST",
+      const res = await fetch('/classes', {
+        method: 'POST',
         headers: jsonHeaders,
         body: JSON.stringify(input),
       });
@@ -62,7 +64,7 @@ export const useClassStore = create<ClassState>((set) => ({
         classes: [...state.classes, newClass],
       }));
     } catch {
-      handleError(set, "Erro ao criar turma");
+      handleError(set, 'Erro ao criar turma');
     } finally {
       set({ isLoading: false });
     }
@@ -73,7 +75,7 @@ export const useClassStore = create<ClassState>((set) => ({
 
     try {
       const res = await fetch(`/classes/${id}`, {
-        method: "PUT",
+        method: 'PUT',
         headers: jsonHeaders,
         body: JSON.stringify(input),
       });
@@ -86,7 +88,7 @@ export const useClassStore = create<ClassState>((set) => ({
         classes: state.classes.map((c) => (c.id === id ? updated : c)),
       }));
     } catch {
-      handleError(set, "Erro ao atualizar turma");
+      handleError(set, 'Erro ao atualizar turma');
     } finally {
       set({ isLoading: false });
     }
@@ -97,7 +99,7 @@ export const useClassStore = create<ClassState>((set) => ({
 
     try {
       const res = await fetch(`/classes/${id}`, {
-        method: "DELETE",
+        method: 'DELETE',
       });
 
       if (!res.ok) throw new Error();
@@ -106,7 +108,7 @@ export const useClassStore = create<ClassState>((set) => ({
         classes: state.classes.filter((c) => c.id !== id),
       }));
     } catch {
-      handleError(set, "Erro ao deletar turma");
+      handleError(set, 'Erro ao deletar turma');
     } finally {
       set({ isLoading: false });
     }

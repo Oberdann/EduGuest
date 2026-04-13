@@ -1,22 +1,22 @@
-import { School } from "../types/school";
-import { SchoolClass } from "../types/school-class";
+import { School } from '../types/school';
+import { SchoolClass } from '../types/school-class';
 
 const schools: School[] = [
   {
-    id: "1",
-    name: "Escola Municipal João XXIII",
-    address: "Rua das Flores, 123",
-    phone: "(92) 3333-1111",
-    principalName: "Maria Silva",
+    id: '1',
+    name: 'Escola Municipal João XXIII',
+    address: 'Rua das Flores, 123',
+    phone: '(92) 3333-1111',
+    principalName: 'Maria Silva',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "2",
-    name: "EMEF Tiradentes",
-    address: "Av. Brasil, 456",
-    phone: "(92) 3333-2222",
-    principalName: "João Santos",
+    id: '2',
+    name: 'EMEF Tiradentes',
+    address: 'Av. Brasil, 456',
+    phone: '(92) 3333-2222',
+    principalName: 'João Santos',
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
@@ -24,19 +24,19 @@ const schools: School[] = [
 
 const classes: SchoolClass[] = [
   {
-    id: "1",
-    schoolId: "1",
-    name: "1º Ano A",
-    shift: "Manhã",
+    id: '1',
+    schoolId: '1',
+    name: '1º Ano A',
+    shift: 'Manhã',
     year: 2025,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
   {
-    id: "2",
-    schoolId: "1",
-    name: "2º Ano B",
-    shift: "Tarde",
+    id: '2',
+    schoolId: '1',
+    name: '2º Ano B',
+    shift: 'Tarde',
     year: 2025,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -46,19 +46,15 @@ const classes: SchoolClass[] = [
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { 'Content-Type': 'application/json' },
   });
 }
 
-type Handler = (
-  url: string,
-  method: string,
-  init?: RequestInit,
-) => Promise<Response | null>;
+type Handler = (url: string, method: string, init?: RequestInit) => Promise<Response | null>;
 
 export const handlers: Handler[] = [
   async (url, method) => {
-    if (url === "/schools" && method === "GET") {
+    if (url === '/schools' && method === 'GET') {
       return json(schools);
     }
 
@@ -66,7 +62,7 @@ export const handlers: Handler[] = [
   },
 
   async (url, method, init) => {
-    if (url === "/schools" && method === "POST") {
+    if (url === '/schools' && method === 'POST') {
       const body = JSON.parse(init?.body as string);
 
       const newSchool: School = {
@@ -90,7 +86,7 @@ export const handlers: Handler[] = [
 
     const id = match[1];
 
-    if (method === "GET") {
+    if (method === 'GET') {
       const school = schools.find((s) => s.id === id);
 
       if (!school) {
@@ -109,7 +105,7 @@ export const handlers: Handler[] = [
 
     const id = match[1];
 
-    if (method === "PUT") {
+    if (method === 'PUT') {
       const index = schools.findIndex((s) => s.id === id);
 
       if (index === -1) {
@@ -127,7 +123,7 @@ export const handlers: Handler[] = [
       return json(schools[index]);
     }
 
-    if (method === "DELETE") {
+    if (method === 'DELETE') {
       const index = schools.findIndex((s) => s.id === id);
 
       if (index === -1) {
@@ -148,7 +144,7 @@ export const handlers: Handler[] = [
 
     const schoolId = match[1];
 
-    if (method === "GET") {
+    if (method === 'GET') {
       const result = classes.filter((c) => c.schoolId === schoolId);
       return json(result);
     }
@@ -157,7 +153,7 @@ export const handlers: Handler[] = [
   },
 
   async (url, method, init) => {
-    if (url === "/classes" && method === "POST") {
+    if (url === '/classes' && method === 'POST') {
       const body = JSON.parse(init?.body as string);
 
       const newClass: SchoolClass = {
@@ -181,7 +177,7 @@ export const handlers: Handler[] = [
 
     const id = match[1];
 
-    if (method === "PUT") {
+    if (method === 'PUT') {
       const index = classes.findIndex((c) => c.id === id);
 
       if (index === -1) {
@@ -199,7 +195,7 @@ export const handlers: Handler[] = [
       return json(classes[index]);
     }
 
-    if (method === "DELETE") {
+    if (method === 'DELETE') {
       const index = classes.findIndex((c) => c.id === id);
 
       if (index === -1) {

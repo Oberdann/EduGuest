@@ -1,21 +1,14 @@
-import { useEffect, useState } from "react";
-import { useSchoolStore } from "../../store/use-school-store";
+import { useEffect, useState } from 'react';
+import { useSchoolStore } from '../../store/use-school-store';
 
 export function useSchools() {
-  const {
-    schools,
-    fetchSchools,
-    addSchool,
-    updateSchool,
-    deleteSchool,
-    isLoading,
-    error,
-  } = useSchoolStore();
-  const [search, setSearch] = useState("");
+  const { schools, fetchSchools, addSchool, updateSchool, deleteSchool, isLoading, error } =
+    useSchoolStore();
+  const [search, setSearch] = useState('');
 
   useEffect(() => {
     fetchSchools();
-  }, []);
+  }, [fetchSchools]);
 
   const filtered = schools.filter(
     (s) =>
