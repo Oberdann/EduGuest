@@ -5,7 +5,7 @@ export function useClassDetail(id: string, schoolId: string) {
   const { classes, fetchClasses } = useClassStore();
 
   useEffect(() => {
-    if (classes.length === 0) {
+    if (classes.length === 0 && schoolId) {
       fetchClasses(schoolId);
     }
   }, [classes.length, fetchClasses, schoolId]);

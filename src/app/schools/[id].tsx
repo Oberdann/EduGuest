@@ -64,7 +64,7 @@ export default function SchoolDetail() {
             <View style={sharedStyles.cardActions}>
               <TouchableOpacity
                 style={sharedStyles.btnEdit}
-                onPress={() => router.push(`/classes/edit/${item.name}?schoolId=${id}`)}
+                onPress={() => router.push(`/classes/edit/${item.id}?schoolId=${id}`)}
               >
                 <Text style={sharedStyles.btnActionText}>Editar</Text>
               </TouchableOpacity>

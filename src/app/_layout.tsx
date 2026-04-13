@@ -1,13 +1,10 @@
-import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { startMockServer } from '../mocks/server';
 import { colors } from '../themes/theme';
 
-export default function RootLayout() {
-  useEffect(() => {
-    startMockServer();
-  }, []);
+startMockServer();
 
+export default function RootLayout() {
   return (
     <Stack
       screenOptions={{

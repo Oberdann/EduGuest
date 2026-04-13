@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { useClasses } from './use-classes';
+import { useClassStore } from '../../store/use-class-store';
 import { SchoolClass } from '../../types/school-class';
 
 interface ClassFormParams {
@@ -14,7 +14,17 @@ export function useClassForm({ schoolId, initial }: ClassFormParams) {
   const [year, setYear] = useState(String(initial?.year ?? new Date().getFullYear()));
 
   const router = useRouter();
-  const { addSchoolClass, updateSchoolClass } = useClasses(schoolId);
+  const addSchoolClass = useClassStore((state) => state.addSchoolClass);
+  const updateSchoolClass = useClassStore((state) => state.updateSchoolClass);
+
+  useEffect(() => {
+    if (!initial) return;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setName(initial.name);
+    setShift(initial.shift);
+    setYear(String(initial.year));
+  }, [initial]);
 
   const isValid = name.trim().length > 0 && year.trim().length === 4;
 
@@ -29,7 +39,7 @@ export function useClassForm({ schoolId, initial }: ClassFormParams) {
       return;
     }
 
-    await addSchoolClass({ name, shift, year: Number(year) });
+    await addSchoolClass({ name, shift, year: Number(year), schoolId });
 
     router.back();
   };
