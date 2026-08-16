@@ -1,115 +1,87 @@
-import { create, StateCreator } from 'zustand';
+import { create } from 'zustand';
+import { schoolService } from '../services/school-service';
 import { CreateSchoolInput, School } from '../types/school';
 
 interface SchoolState {
   schools: School[];
+  hasLoaded: boolean;
   isLoading: boolean;
   error: string | null;
-
-  fetchSchools: () => Promise<void>;
-  addSchool: (input: CreateSchoolInput) => Promise<void>;
-  updateSchool: (id: string, input: CreateSchoolInput) => Promise<void>;
+  fetchSchools: (force?: boolean) => Promise<void>;
+  addSchool: (input: CreateSchoolInput) => Promise<School>;
+  updateSchool: (id: string, input: CreateSchoolInput) => Promise<School>;
   deleteSchool: (id: string) => Promise<void>;
 }
 
-type SetState = Parameters<StateCreator<SchoolState>>[0];
+let schoolsRequest: Promise<void> | null = null;
 
-const jsonHeaders = {
-  'Content-Type': 'application/json',
-};
+function getErrorMessage(action: string) {
+  return `Erro ao ${action}. Tente novamente.`;
+}
 
-const handleError = (set: SetState, message: string) => {
-  set({ error: message });
-};
-
-export const useSchoolStore = create<SchoolState>((set) => ({
+export const useSchoolStore = create<SchoolState>((set, get) => ({
   schools: [],
+  hasLoaded: false,
   isLoading: false,
   error: null,
 
-  fetchSchools: async () => {
-    set({ isLoading: true, error: null });
+  fetchSchools: async (force = false) => {
+    if (!force && get().hasLoaded) return;
+    
+    if (schoolsRequest) return schoolsRequest;
 
-    try {
-      const res = await fetch('/schools');
+    schoolsRequest = (async () => {
+      set({ isLoading: true, error: null });
 
-      if (!res.ok) throw new Error();
+      try {
+        const schools = await schoolService.getAll();
+        set({ schools, hasLoaded: true });
+      } catch (error) {
+        set({ error: getErrorMessage('carregar escolas') });
+        throw error;
+      } finally {
+        set({ isLoading: false });
+        schoolsRequest = null;
+      }
+    })();
 
-      const data: School[] = await res.json();
-
-      set({ schools: data });
-    } catch {
-      handleError(set, 'Erro ao carregar escolas');
-    } finally {
-      set({ isLoading: false });
-    }
+    return schoolsRequest;
   },
 
   addSchool: async (input) => {
-    set({ isLoading: true, error: null });
-
+    set({ error: null });
     try {
-      const res = await fetch('/schools', {
-        method: 'POST',
-        headers: jsonHeaders,
-        body: JSON.stringify(input),
-      });
-
-      if (!res.ok) throw new Error();
-
-      const newSchool: School = await res.json();
-
-      set((state) => ({
-        schools: [...state.schools, newSchool],
-      }));
-    } catch {
-      handleError(set, 'Erro ao criar escola');
-    } finally {
-      set({ isLoading: false });
+      const school = await schoolService.create(input);
+      set((state) => ({ schools: [...state.schools, school], hasLoaded: true }));
+      return school;
+    } catch (error) {
+      set({ error: getErrorMessage('criar escola') });
+      throw error;
     }
   },
 
   updateSchool: async (id, input) => {
-    set({ isLoading: true, error: null });
-
+    set({ error: null });
     try {
-      const res = await fetch(`/schools/${id}`, {
-        method: 'PUT',
-        headers: jsonHeaders,
-        body: JSON.stringify(input),
-      });
-
-      if (!res.ok) throw new Error();
-
-      const updated: School = await res.json();
-
+      const school = await schoolService.update(id, input);
       set((state) => ({
-        schools: state.schools.map((s) => (s.id === id ? updated : s)),
+        schools: state.schools.map((item) => (item.id === id ? school : item)),
       }));
-    } catch {
-      handleError(set, 'Erro ao atualizar escola');
-    } finally {
-      set({ isLoading: false });
+      return school;
+    } catch (error) {
+      set({ error: getErrorMessage('atualizar escola') });
+      throw error;
     }
   },
 
   deleteSchool: async (id) => {
-    set({ isLoading: true, error: null });
-
+    set({ error: null });
     try {
-      const res = await fetch(`/schools/${id}`, {
-        method: 'DELETE',
-      });
-
-      if (!res.ok) throw new Error();
-
-      set((state) => ({
-        schools: state.schools.filter((s) => s.id !== id),
-      }));
-    } catch {
-      handleError(set, 'Erro ao deletar escola');
-    } finally {
-      set({ isLoading: false });
+      await schoolService.remove(id);
+      set((state) => ({ schools: state.schools.filter((school) => school.id !== id) }));
+    } catch (error) {
+      set({ error: getErrorMessage('excluir escola') });
+      throw error;
     }
   },
 }));

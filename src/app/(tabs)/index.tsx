@@ -4,10 +4,11 @@ import { School } from '../../types/school';
 import { useSchools } from '../../hooks/school/use-school';
 import { sharedStyles } from '../../themes/shared-styles';
 import { schoolsScreenStyles as styles } from './index.styles';
+import { colors } from '../../themes/theme';
 
 export default function SchoolsScreen() {
   const router = useRouter();
-  const { schools, deleteSchool, isLoading, search, setSearch } = useSchools();
+  const { schools, deleteSchool, isLoading, error, search, setSearch } = useSchools();
 
   const handleDelete = (school: School) => {
     Alert.alert('Excluir Escola', `Deseja excluir "${school.name}"?`, [
@@ -15,7 +16,11 @@ export default function SchoolsScreen() {
       {
         text: 'Excluir',
         style: 'destructive',
-        onPress: () => deleteSchool(school.id),
+        onPress: () => {
+          void deleteSchool(school.id).catch(() => {
+            Alert.alert('Erro', 'Não foi possível excluir a escola.');
+          });
+        },
       },
     ]);
   };
@@ -25,7 +30,7 @@ export default function SchoolsScreen() {
       <TextInput
         style={styles.search}
         placeholder="Buscar escola..."
-        placeholderTextColor="#64748B"
+        placeholderTextColor={colors.textMuted}
         value={search}
         onChangeText={setSearch}
       />
@@ -36,7 +41,7 @@ export default function SchoolsScreen() {
         contentContainerStyle={sharedStyles.list}
         ListEmptyComponent={
           <Text style={sharedStyles.empty}>
-            {isLoading ? 'Carregando...' : 'Nenhuma escola encontrada.'}
+            {isLoading ? 'Carregando...' : (error ?? 'Nenhuma escola encontrada.')}
           </Text>
         }
         renderItem={({ item }) => (

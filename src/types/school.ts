@@ -1,5 +1,3 @@
-import { SchoolClass } from './school-class';
-
 export interface School {
   id: string;
   name: string;
@@ -15,10 +13,4 @@ export type CreateSchoolInput = {
   address: string;
   phone?: string;
   principalName?: string;
-};
-
-export type UpdateClassInput = {
-  name?: string;
-  shift?: SchoolClass['shift'];
-  year?: number;
 };

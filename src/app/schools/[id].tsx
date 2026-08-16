@@ -5,17 +5,26 @@ import { useSchoolDetail } from '../../hooks/school/use-school-details';
 import { useClasses } from '../../hooks/class/use-classes';
 import { sharedStyles } from '../../themes/shared-styles';
 import { schoolDetailStyles as styles } from './[id].styles';
+import { colors } from '../../themes/theme';
 
 export default function SchoolDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { school } = useSchoolDetail(id);
-  const { classes, deleteSchoolClass, isLoading } = useClasses(id);
+  const { school, error: schoolError, isMissing } = useSchoolDetail(id);
+  const { classes, deleteSchoolClass, isLoading, error: classesError } = useClasses(id);
+
+  if (!school && !schoolError && !isMissing) {
+    return (
+      <View style={sharedStyles.centered}>
+        <ActivityIndicator color={colors.brandPrimary} />
+      </View>
+    );
+  }
 
   if (!school) {
     return (
       <View style={sharedStyles.centered}>
-        <ActivityIndicator color="#2563EB" />
+        <Text style={sharedStyles.empty}>{schoolError ?? 'Escola não encontrada.'}</Text>
       </View>
     );
   }
@@ -26,7 +35,11 @@ export default function SchoolDetail() {
       {
         text: 'Excluir',
         style: 'destructive',
-        onPress: () => deleteSchoolClass(item.id),
+        onPress: () => {
+          void deleteSchoolClass(item.id).catch(() => {
+            Alert.alert('Erro', 'Não foi possível excluir a turma.');
+          });
+        },
       },
     ]);
   };
@@ -50,7 +63,7 @@ export default function SchoolDetail() {
         contentContainerStyle={sharedStyles.list}
         ListEmptyComponent={
           <Text style={sharedStyles.empty}>
-            {isLoading ? 'Carregando...' : 'Nenhuma turma cadastrada.'}
+            {isLoading ? 'Carregando...' : (classesError ?? 'Nenhuma turma cadastrada.')}
           </Text>
         }
         renderItem={({ item }) => (

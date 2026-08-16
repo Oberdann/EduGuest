@@ -1,33 +1,28 @@
-import { CreateClassInput, SchoolClass } from '../types/school-class';
+import { CreateClassInput, SchoolClass, UpdateClassInput } from '../types/school-class';
+import { request } from './http-client';
 
 export const classService = {
   getBySchool: async (schoolId: string): Promise<SchoolClass[]> => {
-    const res = await fetch(`/schools/${schoolId}/classes`);
-
-    return res.json();
+    return request<SchoolClass[]>(`/schools/${schoolId}/classes`);
   },
 
   create: async (input: CreateClassInput): Promise<SchoolClass> => {
-    const res = await fetch('/classes', {
+    return request<SchoolClass>('/classes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
     });
-
-    return res.json();
   },
 
-  update: async (id: string, input: CreateClassInput): Promise<SchoolClass> => {
-    const res = await fetch(`/classes/${id}`, {
+  update: async (id: string, input: UpdateClassInput): Promise<SchoolClass> => {
+    return request<SchoolClass>(`/classes/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input),
     });
-
-    return res.json();
   },
 
   remove: async (id: string): Promise<void> => {
-    await fetch(`/classes/${id}`, { method: 'DELETE' });
+    await request<void>(`/classes/${id}`, { method: 'DELETE' });
   },
 };

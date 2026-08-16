@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'expo-router';
 import { useClassStore } from '../../store/use-class-store';
 import { SchoolClass } from '../../types/school-class';
 
@@ -12,8 +11,8 @@ export function useClassForm({ schoolId, initial }: ClassFormParams) {
   const [name, setName] = useState(initial?.name ?? '');
   const [shift, setShift] = useState<SchoolClass['shift']>(initial?.shift ?? 'Manhã');
   const [year, setYear] = useState(String(initial?.year ?? new Date().getFullYear()));
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const router = useRouter();
   const addSchoolClass = useClassStore((state) => state.addSchoolClass);
   const updateSchoolClass = useClassStore((state) => state.updateSchoolClass);
 
@@ -29,19 +28,20 @@ export function useClassForm({ schoolId, initial }: ClassFormParams) {
   const isValid = name.trim().length > 0 && year.trim().length === 4;
 
   const handleSubmit = async () => {
-    if (!isValid) return;
+    if (!isValid) return false;
 
-    if (initial) {
-      await updateSchoolClass(initial.id, { name, shift, year: Number(year) });
+    setIsSubmitting(true);
+    try {
+      if (initial) {
+        await updateSchoolClass(initial.id, { name, shift, year: Number(year) });
+      } else {
+        await addSchoolClass({ name, shift, year: Number(year), schoolId });
+      }
 
-      router.back();
-
-      return;
+      return true;
+    } finally {
+      setIsSubmitting(false);
     }
-
-    await addSchoolClass({ name, shift, year: Number(year), schoolId });
-
-    router.back();
   };
 
   return {
@@ -52,6 +52,7 @@ export function useClassForm({ schoolId, initial }: ClassFormParams) {
     year,
     setYear,
     isValid,
+    isSubmitting,
     handleSubmit,
   };
 }

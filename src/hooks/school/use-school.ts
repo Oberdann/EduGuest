@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react';
 import { useSchoolStore } from '../../store/use-school-store';
 
 export function useSchools() {
-  const { schools, fetchSchools, addSchool, updateSchool, deleteSchool, isLoading, error } =
-    useSchoolStore();
+  const schools = useSchoolStore((state) => state.schools);
+  const fetchSchools = useSchoolStore((state) => state.fetchSchools);
+  const deleteSchool = useSchoolStore((state) => state.deleteSchool);
+  const isLoading = useSchoolStore((state) => state.isLoading);
+  const error = useSchoolStore((state) => state.error);
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    fetchSchools();
+    void fetchSchools().catch(() => undefined);
   }, [fetchSchools]);
 
   const filtered = schools.filter(
@@ -22,8 +25,6 @@ export function useSchools() {
     error,
     search,
     setSearch,
-    addSchool,
-    updateSchool,
     deleteSchool,
   };
 }

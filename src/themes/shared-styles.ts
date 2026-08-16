@@ -33,15 +33,6 @@ export const sharedStyles = StyleSheet.create({
     marginTop: spacing.md,
     textTransform: 'uppercase',
   },
-  input: {
-    backgroundColor: colors.bgCard,
-    borderRadius: radius.md,
-    color: colors.textPrimary,
-    fontSize: typography.bodySize,
-    paddingHorizontal: spacing.md,
-    paddingVertical: 12,
-  },
-
   // Buttons
   btnSubmit: {
     alignItems: 'center',
@@ -54,6 +45,9 @@ export const sharedStyles = StyleSheet.create({
     color: colors.textWhite,
     fontSize: typography.buttonSize,
     fontWeight: '700',
+  },
+  btnDisabled: {
+    opacity: 0.6,
   },
   btnCancel: {
     alignItems: 'center',

@@ -1,116 +1,119 @@
-import { create, StateCreator } from 'zustand';
-import { CreateClassInput, SchoolClass } from '../types/school-class';
-import { UpdateClassInput } from '../types/school';
+import { create } from 'zustand';
+import { classService } from '../services/class-service';
+import { CreateClassInput, SchoolClass, UpdateClassInput } from '../types/school-class';
 
 interface ClassState {
-  classes: SchoolClass[];
-  isLoading: boolean;
+  classesBySchool: Record<string, SchoolClass[]>;
+  loadedSchools: Record<string, boolean>;
+  loadingSchools: Record<string, boolean>;
   error: string | null;
-
-  fetchClasses: (schoolId: string) => Promise<void>;
-  addSchoolClass: (input: CreateClassInput) => Promise<void>;
-  updateSchoolClass: (id: string, input: UpdateClassInput) => Promise<void>;
-  deleteSchoolClass: (id: string) => Promise<void>;
+  fetchClasses: (schoolId: string, force?: boolean) => Promise<void>;
+  addSchoolClass: (input: CreateClassInput) => Promise<SchoolClass>;
+  updateSchoolClass: (id: string, input: UpdateClassInput) => Promise<SchoolClass>;
+  deleteSchoolClass: (id: string, schoolId: string) => Promise<void>;
 }
 
-type SetState = Parameters<StateCreator<ClassState>>[0];
+const classRequests = new Map<string, Promise<void>>();
 
-const jsonHeaders = {
-  'Content-Type': 'application/json',
-};
+function getErrorMessage(action: string) {
+  return `Erro ao ${action}. Tente novamente.`;
+}
 
-const handleError = (set: SetState, message: string) => {
-  set({ error: message });
-};
-
-export const useClassStore = create<ClassState>((set) => ({
-  classes: [],
-  isLoading: false,
+export const useClassStore = create<ClassState>((set, get) => ({
+  classesBySchool: {},
+  loadedSchools: {},
+  loadingSchools: {},
   error: null,
 
-  fetchClasses: async (schoolId) => {
-    set({ isLoading: true, error: null });
+  fetchClasses: async (schoolId, force = false) => {
+    if (!force && get().loadedSchools[schoolId]) return;
 
-    try {
-      const res = await fetch(`/schools/${schoolId}/classes`);
+    const pendingRequest = classRequests.get(schoolId);
+    if (pendingRequest) return pendingRequest;
 
-      if (!res.ok) throw new Error();
+    const currentRequest = (async () => {
+      set((state) => ({
+        error: null,
+        loadingSchools: { ...state.loadingSchools, [schoolId]: true },
+      }));
 
-      const data: SchoolClass[] = await res.json();
+      try {
+        const classes = await classService.getBySchool(schoolId);
 
-      set({ classes: data });
-    } catch {
-      handleError(set, 'Erro ao carregar turmas');
-    } finally {
-      set({ isLoading: false });
-    }
+        set((state) => ({
+          classesBySchool: { ...state.classesBySchool, [schoolId]: classes },
+          loadedSchools: { ...state.loadedSchools, [schoolId]: true },
+        }));
+      } catch (error) {
+        set({ error: getErrorMessage('carregar turmas') });
+
+        throw error;
+      } finally {
+        
+        set((state) => ({
+          loadingSchools: { ...state.loadingSchools, [schoolId]: false },
+        }));
+        classRequests.delete(schoolId);
+      }
+    })();
+
+    classRequests.set(schoolId, currentRequest);
+    return currentRequest;
   },
 
   addSchoolClass: async (input) => {
-    set({ isLoading: true, error: null });
-
+    set({ error: null });
     try {
-      const res = await fetch('/classes', {
-        method: 'POST',
-        headers: jsonHeaders,
-        body: JSON.stringify(input),
-      });
-
-      if (!res.ok) throw new Error();
-
-      const newClass: SchoolClass = await res.json();
-
+      const schoolClass = await classService.create(input);
       set((state) => ({
-        classes: [...state.classes, newClass],
+        classesBySchool: {
+          ...state.classesBySchool,
+          [schoolClass.schoolId]: [
+            ...(state.classesBySchool[schoolClass.schoolId] ?? []),
+            schoolClass,
+          ],
+        },
+        loadedSchools: { ...state.loadedSchools, [schoolClass.schoolId]: true },
       }));
-    } catch {
-      handleError(set, 'Erro ao criar turma');
-    } finally {
-      set({ isLoading: false });
+      return schoolClass;
+    } catch (error) {
+      set({ error: getErrorMessage('criar turma') });
+      throw error;
     }
   },
 
   updateSchoolClass: async (id, input) => {
-    set({ isLoading: true, error: null });
-
+    set({ error: null });
     try {
-      const res = await fetch(`/classes/${id}`, {
-        method: 'PUT',
-        headers: jsonHeaders,
-        body: JSON.stringify(input),
-      });
-
-      if (!res.ok) throw new Error();
-
-      const updated: SchoolClass = await res.json();
-
+      const schoolClass = await classService.update(id, input);
       set((state) => ({
-        classes: state.classes.map((c) => (c.id === id ? updated : c)),
+        classesBySchool: Object.fromEntries(
+          Object.entries(state.classesBySchool).map(([schoolId, classes]) => [
+            schoolId,
+            classes.map((item) => (item.id === id ? schoolClass : item)),
+          ]),
+        ),
       }));
-    } catch {
-      handleError(set, 'Erro ao atualizar turma');
-    } finally {
-      set({ isLoading: false });
+      return schoolClass;
+    } catch (error) {
+      set({ error: getErrorMessage('atualizar turma') });
+      throw error;
     }
   },
 
-  deleteSchoolClass: async (id) => {
-    set({ isLoading: true, error: null });
-
+  deleteSchoolClass: async (id, schoolId) => {
+    set({ error: null });
     try {
-      const res = await fetch(`/classes/${id}`, {
-        method: 'DELETE',
-      });
-
-      if (!res.ok) throw new Error();
-
+      await classService.remove(id);
       set((state) => ({
-        classes: state.classes.filter((c) => c.id !== id),
+        classesBySchool: {
+          ...state.classesBySchool,
+          [schoolId]: (state.classesBySchool[schoolId] ?? []).filter((item) => item.id !== id),
+        },
       }));
-    } catch {
-      handleError(set, 'Erro ao deletar turma');
-    } finally {
-      set({ isLoading: false });
+    } catch (error) {
+      set({ error: getErrorMessage('excluir turma') });
+      throw error;
     }
   },
 }));

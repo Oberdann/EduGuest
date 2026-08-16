@@ -14,3 +14,5 @@ export type CreateClassInput = {
   shift: SchoolClass['shift'];
   year: number;
 };
+
+export type UpdateClassInput = Omit<CreateClassInput, 'schoolId'>;
